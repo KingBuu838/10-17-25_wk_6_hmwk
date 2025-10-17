@@ -1,0 +1,59 @@
+#init #validate #plan #apply #destory #ivpad
+
+*terraform --version* = check if it is installed and what version it is
+	if you get an error or no output, terraform may not be installed or need a update
+*aws --version* = check your installed aws CLI version
+	if you don't see output or an error it may not be installed or need an update 
+
+Git Bash
+	cd into terraform folder or wherever you what to place this folder, create a new folder 
+		mkdir foldername
+			*ex. mkdir 2025oct17*
+
+Create a tf (Terraform configuration file) file to place into that folder
+	touch filename
+		*ex. touch 0-auth.*tf*
+
+open Visual Studio Code
+*code .*
+
+now go to the class7/class5 https://github.com/chewbaccawaf/class7github repo and open the *0-Auth.tf file* open it and copy it
+
+Go to 0-auth.tf in Visual Studio Code 
+	paste it into 0-auth.tf
+
+Terminal in Visual Studio Code 
+	open the terminal tab and open new terminal 
+	make sure it opens git bash 
+	*do not use Powershell it will not work*
+	if it isn't the Default go to the drop down 
+	go to Select Default Profile and select Git Bash
+	this is just another way to run the commands, plus its convenient to see what you are working on
+
+After the script has been pasted into 0-auth.tf
+SAVE IT, if you don't save this will not work
+	to make sure the script saved run the cat command 
+	ex. *cat 0-auth.tf
+
+ Running Terraform
+	 First run terraform init = initializes your Terraform directory.
+		 this will create both .terraform and .terraform.lock.hcl 
+			 *DO NOT TOUCH THESE OR ALTER THESES*
+	 Second run terraform validate = this will check your configuration and make sure they are correct/valid
+	Third terraform plan = this will show you whats changes are going to be made, it does not apply them like a preview. This is very useful for catching mistakes 
+		*ALWAYS USE THIS BEFORE APPLY*
+	Final after you have made sure everything is correct run terraform apply = this will execute the changes that were listed in terraform plan
+	this also creates a terraform.tfstate file 
+		 *DO NOT TOUCH THESE OR ALTER THIS*
+
+Gitignore
+	Once all this is done add a gitignore file = it tells Git which files or folders to ignore when committing changes to a repo
+		Here is the link to the one Arron created copy this into Git Bash 
+			curl -O --ssl-no-revoke https://raw.githubusercontent.com/aaron-dm-mcdonald/aws-image-resizer/refs/heads/main/.gitignore
+
+Bonus command: terraform destroy = it will permanently delete all infrastructure that are being managed by Terraform.  
+	*BE CAREFUL WITH THIS!!!*
+
+
+
+
